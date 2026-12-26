@@ -10,6 +10,8 @@
     "apps/admin"
   ],
   "scripts": {
+    "dev": "node server.mjs --dev",
+    "start": "node server.mjs",
     "dev:api": "npm --workspace=@aziyah/api run start:dev",
     "dev:web": "npm --workspace=@aziyah/web run dev",
     "dev:admin": "npm --workspace=@aziyah/admin run dev",
@@ -18,7 +20,7 @@
     "build:api": "npm --workspace=@aziyah/api run build",
     "build:web": "npm --workspace=@aziyah/web run build",
     "build:admin": "npm --workspace=@aziyah/admin run build",
-    "build": "npm run build:shared && npm run build:api && npm run build:web && npm run build:admin",
+    "build": "npm run build:shared && npm run prisma:generate && npm run build:api && npm run build:web && npm run build:admin",
     "prisma:generate": "npm --workspace=@aziyah/api run prisma:generate",
     "prisma:migrate": "npm --workspace=@aziyah/api run prisma:migrate",
     "prisma:seed": "npm --workspace=@aziyah/api run prisma:seed",

@@ -156,7 +156,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             Centralized Boutique Console
           </div>
           <a
-            href={process.env.NEXT_PUBLIC_STOREFRONT_URL || 'http://localhost:3000'}
+            href={process.env.NEXT_PUBLIC_STOREFRONT_URL || '/'}
             target="_blank"
             rel="noreferrer"
             className="text-xs uppercase tracking-wider text-champagne hover:underline"

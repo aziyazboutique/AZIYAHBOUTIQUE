@@ -1,10 +1,10 @@
 services:
   - type: web
-    name: aziyah-boutique-api
+    name: aziyah-boutique
     runtime: node
     plan: free
-    buildCommand: npm install --include=dev && npm run build:shared && npm run prisma:generate && npm run build:api
-    startCommand: npm --workspace=@aziyah/api run start:prod
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
@@ -12,10 +12,6 @@ services:
       - key: API_PREFIX
         value: api/v1
       - key: DATABASE_URL
-        sync: false
-      - key: API_PUBLIC_URL
-        sync: false
-      - key: CORS_ORIGINS
         sync: false
       - key: JWT_ACCESS_SECRET
         generateValue: true
@@ -25,29 +21,9 @@ services:
         value: mock
       - key: STORAGE_PROVIDER
         value: local
-
-  - type: web
-    name: aziyah-boutique-web
-    runtime: node
-    plan: free
-    buildCommand: npm install --include=dev && npm run build:shared && npm run build:web
-    startCommand: npm --workspace=@aziyah/web run start:render
-    envVars:
-      - key: NODE_ENV
-        value: production
       - key: NEXT_PUBLIC_API_URL
-        sync: false
-
-  - type: web
-    name: aziyah-boutique-admin
-    runtime: node
-    plan: free
-    buildCommand: npm install --include=dev && npm run build:shared && npm run build:admin
-    startCommand: npm --workspace=@aziyah/admin run start:render
-    envVars:
-      - key: NODE_ENV
-        value: production
+        value: /api/v1
       - key: NEXT_PUBLIC_ADMIN_API_URL
-        sync: false
+        value: /api/v1
       - key: NEXT_PUBLIC_STOREFRONT_URL
-        sync: false
+        value: /
