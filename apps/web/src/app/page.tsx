@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
-import { api } from '@/lib/api';
+import { api, catalogImageUrl } from '@/lib/api';
 import { ProductCard } from '@/components/ProductCard';
 import { SkeletonCard } from '@/components/ui/DesignPrimitives';
 import { useAppStore } from '@/store/useAppStore';
@@ -80,8 +80,7 @@ export default function HomePage() {
             <div className="relative aspect-[3/4] sm:aspect-[16/10] lg:h-[580px] w-full bg-beige rounded-[4px] overflow-hidden border border-borderWarm">
               <img
                 src={
-                  heroBanner?.imageUrl ||
-                  'http://localhost:4000/catalog/hero-boutique-moments.png'
+                  heroBanner?.imageUrl || catalogImageUrl('hero-boutique-moments.png')
                 }
                 alt="Aziyah Boutique — Boutique Moments editorial campaign"
                 className="w-full h-full object-cover"
@@ -171,7 +170,7 @@ export default function HomePage() {
         <div className="atelier-container py-14 lg:py-20 grid md:grid-cols-12 gap-10 items-center">
           <div className="md:col-span-6 aspect-[16/10] bg-beige rounded-[4px] overflow-hidden border border-borderWarm">
             <img
-              src="http://localhost:4000/catalog/women-ivory-dress.png"
+              src={catalogImageUrl('women-ivory-dress.png')}
               alt={t.home.editorialTitle}
               loading="lazy"
               className="w-full h-full object-cover"
@@ -288,7 +287,7 @@ export default function HomePage() {
           </div>
           <div className="md:col-span-5 aspect-[4/3] md:aspect-auto">
             <img
-              src={promoBanner?.imageUrl || 'http://localhost:4000/catalog/women-silk-saree.png'}
+              src={promoBanner?.imageUrl || catalogImageUrl('women-silk-saree.png')}
               alt={promoBanner?.title || 'Boutique Moments Promotion'}
               loading="lazy"
               className="w-full h-full object-cover"

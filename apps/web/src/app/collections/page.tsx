@@ -1,29 +1,30 @@
 import Link from 'next/link';
+import { catalogImageUrl } from '@/lib/api';
 
 const EDITS = [
   {
     title: 'Boutique Moments Festive',
     desc: 'Pure Katan Banarasi silks and luminous antique zari drapes.',
     href: '/women',
-    image: 'http://localhost:4000/catalog/women-silk-saree.png',
+    image: catalogImageUrl('women-silk-saree.png'),
   },
   {
     title: 'Groom & Architectural Tailoring',
     desc: 'Canvas-structured raw silk Bandhgalas and Belgian flax linen.',
     href: '/men',
-    image: 'http://localhost:4000/catalog/men-tailored-ethnic.png',
+    image: catalogImageUrl('men-tailored-ethnic.png'),
   },
   {
     title: 'Atelier Unisex Essentials',
     desc: '460gsm organic cashmere-cotton hoodies and mercerized Supima.',
     href: '/unisex',
-    image: 'http://localhost:4000/catalog/unisex-lounge-hoodie.png',
+    image: catalogImageUrl('unisex-lounge-hoodie.png'),
   },
   {
     title: 'Atelier Leather Goods',
     desc: 'Vegetable-tanned Italian grain totes with brushed champagne hardware.',
     href: '/accessories',
-    image: 'http://localhost:4000/catalog/luxury-leather-tote.png',
+    image: catalogImageUrl('luxury-leather-tote.png'),
   },
 ];
 

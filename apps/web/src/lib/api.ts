@@ -16,6 +16,9 @@ import { useAppStore } from '@/store/useAppStore';
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
 
+export const API_PUBLIC_ORIGIN = API_BASE_URL.replace(/\/api\/v1\/?$/, '');
+export const catalogImageUrl = (filename: string) => `${API_PUBLIC_ORIGIN}/catalog/${filename}`;
+
 async function rawFetch<T>(
   path: string,
   options: RequestInit = {},

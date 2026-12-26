@@ -4,7 +4,7 @@ import { CouponType, formatCurrency, formatDate } from '@aziyah/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { FormEvent, useState } from 'react';
-import { adminApi } from '@/lib/admin-api';
+import { adminApi, ADMIN_API_ORIGIN } from '@/lib/admin-api';
 import { Badge, Button, Card, Input } from '@/components/ui/primitives';
 
 export default function AdminMarketingPage() {
@@ -15,7 +15,7 @@ export default function AdminMarketingPage() {
   const [minOrderAmount, setMinOrderAmount] = useState(3000);
 
   const [bannerTitle, setBannerTitle] = useState('');
-  const [bannerImage, setBannerImage] = useState('http://localhost:4000/catalog/hero-boutique-moments.png');
+  const [bannerImage, setBannerImage] = useState(`${ADMIN_API_ORIGIN}/catalog/hero-boutique-moments.png`);
 
   const { data: coupons } = useQuery({
     queryKey: ['admin-coupons'],

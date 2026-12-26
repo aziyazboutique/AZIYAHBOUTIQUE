@@ -14,6 +14,8 @@ import { useAdminStore } from '@/store/useAdminStore';
 export const ADMIN_API_URL =
   process.env.NEXT_PUBLIC_ADMIN_API_URL || 'http://localhost:4000/api/v1';
 
+export const ADMIN_API_ORIGIN = ADMIN_API_URL.replace(/\/api\/v1\/?$/, '');
+
 async function adminFetch<T>(
   path: string,
   options: RequestInit = {},
