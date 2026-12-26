@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-ivory: #F8F5F0;
+  --text-charcoal: #1C1C1C;
+  --bg-deep-charcoal: #292725;
+  --accent-champagne: #C6A76B;
+  --surface-beige: #E9DFD2;
+  --surface-white: #FFFFFF;
+  --text-muted: #777777;
+  --border-grey: #E5E0D9;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  font-family: var(--font-inter), var(--font-noto-tamil), var(--font-noto-devanagari), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-editorial {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+*:focus-visible {
+  outline: 2px solid #C6A76B;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .atelier-container {
+    @apply max-w-[1440px] mx-auto px-[18px] md:px-[32px] lg:px-[64px];
+  }
+  .section-space {
+    @apply py-12 lg:py-[92px];
+  }
+  .luxury-card {
+    @apply bg-white border border-borderWarm rounded-[4px] transition-all duration-300;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center min-h-[44px] bg-charcoal text-ivory px-6 py-3 rounded-[3px] text-[14px] font-medium tracking-[0.08em] uppercase transition-all duration-200 hover:bg-deepCharcoal disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center min-h-[44px] bg-champagne text-charcoal px-6 py-3 rounded-[3px] text-[14px] font-medium tracking-[0.08em] uppercase transition-all duration-200 hover:bg-[#b59457] disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center min-h-[44px] border border-charcoal text-charcoal px-6 py-3 rounded-[3px] text-[14px] font-medium tracking-[0.08em] uppercase transition-all duration-200 hover:bg-charcoal hover:text-ivory disabled:opacity-50;
+  }
+}

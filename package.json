@@ -1,0 +1,32 @@
+{
+  "name": "aziyah-boutique",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aziyah Boutique (Boutique Moments) — Fashion E-commerce & Boutique Management Monorepo",
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/web",
+    "apps/admin"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@aziyah/api run start:dev",
+    "dev:web": "npm --workspace=@aziyah/web run dev",
+    "dev:admin": "npm --workspace=@aziyah/admin run dev",
+    "dev:mobile": "npm --prefix apps/mobile run start",
+    "build:shared": "npm --workspace=@aziyah/shared run build",
+    "build:api": "npm --workspace=@aziyah/api run build",
+    "build:web": "npm --workspace=@aziyah/web run build",
+    "build:admin": "npm --workspace=@aziyah/admin run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:web && npm run build:admin",
+    "prisma:generate": "npm --workspace=@aziyah/api run prisma:generate",
+    "prisma:migrate": "npm --workspace=@aziyah/api run prisma:migrate",
+    "prisma:seed": "npm --workspace=@aziyah/api run prisma:seed",
+    "test:api": "npm --workspace=@aziyah/api run test",
+    "typecheck": "npm --workspace=@aziyah/shared run typecheck && npm --workspace=@aziyah/api run typecheck && npm --workspace=@aziyah/web run typecheck && npm --workspace=@aziyah/admin run typecheck && npm --prefix apps/mobile run typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

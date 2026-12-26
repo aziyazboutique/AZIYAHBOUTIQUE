@@ -1,0 +1,73 @@
+export enum RoleName {
+  CUSTOMER = 'CUSTOMER',
+  STAFF = 'STAFF',
+  MANAGER = 'MANAGER',
+  ADMIN = 'ADMIN',
+}
+
+export enum OrderStatus {
+  PENDING = 'PENDING',
+  CONFIRMED = 'CONFIRMED',
+  PROCESSING = 'PROCESSING',
+  SHIPPED = 'SHIPPED',
+  DELIVERED = 'DELIVERED',
+  CANCELLED = 'CANCELLED',
+  REFUNDED = 'REFUNDED',
+}
+
+export enum PaymentMethod {
+  ONLINE = 'ONLINE',
+  COD = 'COD',
+}
+
+export enum PaymentStatus {
+  PENDING = 'PENDING',
+  AUTHORIZED = 'AUTHORIZED',
+  PAID = 'PAID',
+  FAILED = 'FAILED',
+  REFUNDED = 'REFUNDED',
+}
+
+export enum ShipmentStatus {
+  PENDING = 'PENDING',
+  PACKED = 'PACKED',
+  IN_TRANSIT = 'IN_TRANSIT',
+  OUT_FOR_DELIVERY = 'OUT_FOR_DELIVERY',
+  DELIVERED = 'DELIVERED',
+  CANCELLED = 'CANCELLED',
+}
+
+export enum BookingType {
+  STYLING_CONSULTATION = 'STYLING_CONSULTATION',
+  BESPOKE_TAILORING = 'BESPOKE_TAILORING',
+  BRIDAL_TROUSSEAU = 'BRIDAL_TROUSSEAU',
+  ALTERATION = 'ALTERATION',
+}
+
+export enum BookingStatus {
+  PENDING = 'PENDING',
+  CONFIRMED = 'CONFIRMED',
+  COMPLETED = 'COMPLETED',
+  REJECTED = 'REJECTED',
+  CANCELLED = 'CANCELLED',
+}
+
+export enum StockMovementType {
+  RESTOCK = 'RESTOCK',
+  ORDER_RESERVE = 'ORDER_RESERVE',
+  ORDER_RESTORE = 'ORDER_RESTORE',
+  MANUAL_ADJUSTMENT = 'MANUAL_ADJUSTMENT',
+  DAMAGED = 'DAMAGED',
+}
+
+export enum CouponType {
+  PERCENTAGE = 'PERCENTAGE',
+  FIXED = 'FIXED',
+}
+
+export enum NotificationType {
+  ORDER = 'ORDER',
+  BOOKING = 'BOOKING',
+  PROMO = 'PROMO',
+  SYSTEM = 'SYSTEM',
+}

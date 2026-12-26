@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Aziyah Boutique",
+    "slug": "aziyah-boutique-moments",
+    "version": "1.0.0",
+    "scheme": "aziyahboutique",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F8F5F0",
+    "splash": {
+      "backgroundColor": "#F8F5F0",
+      "resizeMode": "contain"
+    },
+    "android": {
+      "package": "com.aziyahboutique.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#F8F5F0"
+      },
+      "permissions": ["CAMERA", "READ_EXTERNAL_STORAGE", "USE_BIOMETRIC"],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "aziyahboutique", "host": "*" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Aziyah Boutique to access your photos for profile and custom tailoring enquiries.",
+          "cameraPermission": "Allow Aziyah Boutique to capture photos for profile and bespoke garment requests."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow Aziyah Boutique to protect your patron account with biometrics."
+        }
+      ]
+    ]
+  }
+}
